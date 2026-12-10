@@ -295,22 +295,59 @@ def send_email_notification(name: str, email: str, subject: str, message: str) -
         smtp.send_message(msg)
     return True
 
-
-# --- Top Navigation Bar ---
+# --- Top Navigation Bar (Compact Hamburger Popover) ---
 nav_options = ["Home", "About", "Skills", "Experience", "Projects", "Contact"]
 if "active_section" not in st.session_state:
     st.session_state.active_section = "Home"
 
-cols = st.columns([2] + [1] * len(nav_options))
-with cols[0]:
-    st.markdown("### **VEDANT MAHAJAN**")
+# Keep brand title and ☰ button on a single horizontal row even on mobile
+st.markdown(
+    """
+    <style>
+        div[data-testid="stHorizontalBlock"]:has(.nav-brand-anchor) {
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(.nav-brand-anchor) > div:first-child {
+            flex: 1 1 auto !important;
+            min-width: 0 !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(.nav-brand-anchor) > div:last-child {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            min-width: fit-content !important;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
-for idx, section in enumerate(nav_options, start=1):
-    with cols[idx]:
-        if st.button(section, key=f"nav_{section}", use_container_width=True):
-            st.session_state.active_section = section
+header_left, header_right = st.columns([5, 1])
+
+with header_left:
+    st.markdown(
+        '<div class="nav-brand-anchor" style="font-size:1.35rem;font-weight:800;'
+        'background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);'
+        '-webkit-background-clip:text;-webkit-text-fill-color:transparent;">'
+        'VEDANT MAHAJAN</div>',
+        unsafe_allow_html=True,
+    )
+
+with header_right:
+    with st.popover("☰", use_container_width=False):
+        for section in nav_options:
+            is_current = st.session_state.active_section == section
+            if st.button(
+                section,
+                key=f"nav_{section}",
+                type="primary" if is_current else "secondary",
+                use_container_width=True,
+            ):
+                st.session_state.active_section = section
+                st.rerun()
 
 st.divider()
+
 
 
 # --- UI Sections ---
