@@ -7,8 +7,8 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(
-    page_title="Vedant Mahajan - Portfolio",
-    page_icon="💎",
+    page_title="Vedant Mahajan — Executive Portfolio",
+    page_icon="🏢",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -16,322 +16,258 @@ st.set_page_config(
 SUBMISSIONS_FILE = "contact_submissions.csv"
 RESUME_PDF_PATH = "resume.pdf"
 
-# --- 3D Glassmorphism Theme & Layout CSS ---
+# --- Office / Corporate Workspace CSS ---
 st.markdown(
     """
     <style>
-        /* Cosmic Mesh Canvas so Glassmorphism pops */
         .stApp {
-            background:
-                radial-gradient(circle at 15% 15%, rgba(102, 126, 234, 0.28) 0%, transparent 42%),
-                radial-gradient(circle at 85% 25%, rgba(118, 75, 162, 0.28) 0%, transparent 45%),
-                radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.16) 0%, transparent 50%),
-                linear-gradient(160deg, #090d16 0%, #111827 50%, #0b0f19 100%) !important;
-            color: #f1f5f9 !important;
+            background-color: #f4f6f9 !important;
+            color: #0f172a !important;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
         }
 
         .main .block-container {
-            padding-top: 1.5rem;
+            padding-top: 1.4rem;
             padding-bottom: 3rem;
-            max-width: 1150px;
+            max-width: 1180px;
         }
 
-        /* Keep Header + Hamburger Menu on 1 horizontal row on mobile */
-        div[data-testid="stHorizontalBlock"]:has(.nav-brand-anchor) {
+        /* Keep Office Top Bar + Hamburger Popover on 1 row on mobile */
+        div[data-testid="stHorizontalBlock"]:has(.office-topbar-anchor) {
             flex-wrap: nowrap !important;
             align-items: center !important;
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-top: 1px solid rgba(255, 255, 255, 0.28);
-            border-radius: 16px;
-            padding: 0.65rem 1.2rem;
-            box-shadow:
-                0 10px 30px rgba(0, 0, 0, 0.35),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            margin-bottom: 1.5rem;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 0.65rem 1.15rem;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+            margin-bottom: 1.4rem;
         }
-        div[data-testid="stHorizontalBlock"]:has(.nav-brand-anchor) > div:first-child {
+        div[data-testid="stHorizontalBlock"]:has(.office-topbar-anchor) > div:first-child {
             flex: 1 1 auto !important;
             min-width: 0 !important;
         }
-        div[data-testid="stHorizontalBlock"]:has(.nav-brand-anchor) > div:last-child {
+        div[data-testid="stHorizontalBlock"]:has(.office-topbar-anchor) > div:last-child {
             flex: 0 0 auto !important;
             width: auto !important;
             min-width: fit-content !important;
         }
 
-        /* 3D Glass Hero Card */
-        .glass-hero {
-            position: relative;
-            background: linear-gradient(
-                135deg,
-                rgba(255, 255, 255, 0.12) 0%,
-                rgba(255, 255, 255, 0.04) 100%
-            );
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            border-radius: 24px;
-            padding: 3.5rem 2.2rem;
-            text-align: center;
-            margin-bottom: 1.6rem;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-top: 1.5px solid rgba(255, 255, 255, 0.35);
-            border-left: 1.5px solid rgba(255, 255, 255, 0.25);
-            box-shadow:
-                0 25px 50px -12px rgba(0, 0, 0, 0.55),
-                0 0 40px rgba(102, 126, 234, 0.18),
-                inset 0 1px 1px rgba(255, 255, 255, 0.3);
-            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        /* Executive Header Banner */
+        .office-hero {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-top: 4px solid #1e3a8a;
+            border-radius: 10px;
+            padding: 2.2rem 2rem;
+            margin-bottom: 1.3rem;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
         }
-        .glass-hero:hover {
-            transform: translateY(-4px);
-            box-shadow:
-                0 32px 60px -12px rgba(0, 0, 0, 0.65),
-                0 0 55px rgba(118, 75, 162, 0.28),
-                inset 0 1px 1px rgba(255, 255, 255, 0.4);
-        }
-        .glass-hero h1 {
-            color: #ffffff !important;
-            font-size: 3.1rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            margin-bottom: 0.4rem;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-        }
-        .hero-badge {
+        .office-eyebrow {
             display: inline-block;
-            padding: 0.35rem 1.1rem;
-            border-radius: 999px;
-            background: rgba(102, 126, 234, 0.22);
-            border: 1px solid rgba(165, 180, 252, 0.35);
-            color: #c7d2fe;
-            font-size: 1.05rem;
-            font-weight: 600;
-            margin-bottom: 1.1rem;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #1e3a8a;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 0.22rem 0.65rem;
+            border-radius: 4px;
+            margin-bottom: 0.7rem;
         }
-        .hero-desc {
-            max-width: 700px;
-            margin: 0 auto;
-            font-size: 1.05rem;
-            color: #cbd5e1;
-            line-height: 1.7;
-        }
-
-        /* Section Headings */
-        .section-heading {
-            font-size: 2rem;
+        .office-hero h1 {
+            color: #0f172a !important;
+            font-size: 2.35rem;
             font-weight: 800;
-            margin: 2.5rem 0 1.3rem 0;
-            background: linear-gradient(90deg, #ffffff 0%, #a5b4fc 55%, #c084fc 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.3px;
+            letter-spacing: -0.02em;
+            margin: 0 0 0.35rem 0;
+        }
+        .office-role {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 0.85rem;
+        }
+        .office-summary {
+            color: #475569;
+            font-size: 1rem;
+            line-height: 1.65;
+            max-width: 820px;
+            margin: 0;
         }
 
-        /* Generic 3D Glass Card */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-radius: 20px;
-            padding: 1.6rem;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-top: 1px solid rgba(255, 255, 255, 0.28);
-            border-left: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow:
-                0 16px 36px rgba(0, 0, 0, 0.38),
-                inset 0 1px 0 rgba(255, 255, 255, 0.22);
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        /* Section Header Bar */
+        .office-section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 0.45rem;
+            margin: 2.2rem 0 1.2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Structured Office Cards */
+        .office-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 1.35rem 1.45rem;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
             height: 100%;
         }
-        .glass-card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(165, 180, 252, 0.45);
-            box-shadow:
-                0 24px 48px rgba(0, 0, 0, 0.5),
-                0 0 28px rgba(102, 126, 234, 0.22),
-                inset 0 1px 0 rgba(255, 255, 255, 0.35);
-        }
-        .glass-card h4 {
-            color: #ffffff !important;
-            margin-bottom: 0.8rem;
+        .office-card h4 {
+            color: #0f172a !important;
+            font-size: 1.05rem;
             font-weight: 700;
+            margin: 0 0 0.85rem 0;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid #e2e8f0;
         }
 
-        /* 3D Glass Stat Pill */
-        .glass-stat {
-            background: linear-gradient(145deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-top: 1px solid rgba(255, 255, 255, 0.28);
-            border-radius: 16px;
-            padding: 1.1rem 0.8rem;
-            text-align: center;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-            transition: transform 0.25s ease;
+        /* KPI / Metric Box */
+        .office-kpi {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #1e3a8a;
+            border-radius: 8px;
+            padding: 1rem 1.1rem;
         }
-        .glass-stat:hover {
-            transform: translateY(-4px);
-        }
-        .stat-num {
-            font-size: 1.9rem;
+        .kpi-value {
+            font-size: 1.65rem;
             font-weight: 800;
-            background: linear-gradient(135deg, #818cf8, #c084fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #1e3a8a;
+            line-height: 1.2;
         }
-        .stat-lbl {
-            color: #cbd5e1;
-            font-size: 0.88rem;
+        .kpi-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
             margin-top: 0.2rem;
         }
 
-        /* 3D Glass Experience Timeline Card */
-        .glass-exp {
-            background: rgba(255, 255, 255, 0.055);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-radius: 18px;
-            padding: 1.5rem 1.8rem;
-            margin-bottom: 1.25rem;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-left: 4px solid #818cf8;
-            border-top: 1px solid rgba(255, 255, 255, 0.25);
-            box-shadow:
-                0 14px 32px rgba(0, 0, 0, 0.35),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        /* Experience Ledger Row */
+        .office-exp-item {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #2563eb;
+            border-radius: 8px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
-        .glass-exp:hover {
-            transform: translateY(-4px);
-            box-shadow:
-                0 20px 42px rgba(0, 0, 0, 0.45),
-                0 0 24px rgba(129, 140, 248, 0.18);
+        .office-exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
         }
-        .exp-date {
-            color: #a5b4fc;
+        .office-exp-role {
+            font-size: 1.12rem;
             font-weight: 700;
-            font-size: 0.88rem;
-            letter-spacing: 0.4px;
+            color: #0f172a;
         }
-        .exp-role {
-            font-size: 1.3rem;
+        .office-exp-period {
+            font-size: 0.82rem;
             font-weight: 700;
-            color: #ffffff;
-            margin: 0.25rem 0;
+            color: #1e3a8a;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 0.18rem 0.6rem;
+            border-radius: 4px;
         }
-        .exp-company {
-            color: #94a3b8;
-            font-weight: 500;
+        .office-exp-org {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #475569;
             margin-bottom: 0.65rem;
         }
 
-        /* Project Banner & Glass Tags */
-        .proj-banner {
-            background: linear-gradient(
-                135deg,
-                rgba(102, 126, 234, 0.45) 0%,
-                rgba(118, 75, 162, 0.45) 100%
-            );
-            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-            color: white;
-            font-size: 2.8rem;
-            text-align: center;
-            padding: 1.5rem;
-            text-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        /* Project Spec Card & Badges */
+        .office-proj-top {
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.9rem 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 1.05rem;
+            border-radius: 8px 8px 0 0;
         }
-        .tag-pill {
+        .office-badge {
             display: inline-block;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            color: #c7d2fe;
-            padding: 0.24rem 0.7rem;
-            border-radius: 999px;
-            font-size: 0.78rem;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            font-size: 0.76rem;
             font-weight: 600;
-            margin: 0.18rem 0.25rem 0.18rem 0;
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
+            margin: 0.15rem 0.2rem 0.15rem 0;
         }
 
-        /* Contact Glass Panel */
-        .glass-contact {
-            background: linear-gradient(
-                145deg,
-                rgba(102, 126, 234, 0.24) 0%,
-                rgba(118, 75, 162, 0.24) 100%
-            );
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-top: 1.5px solid rgba(255, 255, 255, 0.32);
-            border-radius: 20px;
-            padding: 2rem;
-            box-shadow:
-                0 18px 40px rgba(0, 0, 0, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        /* Contact Directory Panel */
+        .office-directory {
+            background: #0f172a;
+            color: #f8fafc;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 1.5rem;
         }
-        .glass-contact h3, .glass-contact p {
-            color: #ffffff !important;
+        .office-directory h3, .office-directory p, .office-directory strong {
+            color: #f8fafc !important;
         }
 
-        /* Glassify Native Streamlit Buttons, Forms & Inputs */
+        /* Clean Office Buttons & Form */
         .stButton > button, .stDownloadButton > button, div[data-testid="stPopover"] > button {
-            background: rgba(255, 255, 255, 0.08) !important;
-            backdrop-filter: blur(14px) !important;
-            border: 1px solid rgba(255, 255, 255, 0.2) !important;
-            border-top: 1px solid rgba(255, 255, 255, 0.35) !important;
-            color: #ffffff !important;
-            border-radius: 12px !important;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28) !important;
-            transition: all 0.25s ease !important;
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 6px !important;
+            font-weight: 600 !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
         }
         .stButton > button:hover, .stDownloadButton > button:hover, div[data-testid="stPopover"] > button:hover {
-            transform: translateY(-2px) !important;
-            background: rgba(102, 126, 234, 0.32) !important;
-            border-color: rgba(165, 180, 252, 0.55) !important;
-            box-shadow: 0 12px 26px rgba(102, 126, 234, 0.35) !important;
+            background: #f1f5f9 !important;
+            border-color: #94a3b8 !important;
         }
         .stButton > button[kind="primary"] {
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.75), rgba(118, 75, 162, 0.75)) !important;
-            border: 1px solid rgba(255, 255, 255, 0.35) !important;
+            background: #1e3a8a !important;
+            color: #ffffff !important;
+            border-color: #1e3a8a !important;
+        }
+        .stButton > button[kind="primary"]:hover {
+            background: #1d4ed8 !important;
         }
 
         div[data-testid="stForm"] {
-            background: rgba(255, 255, 255, 0.055) !important;
-            backdrop-filter: blur(18px) !important;
-            border: 1px solid rgba(255, 255, 255, 0.14) !important;
-            border-top: 1px solid rgba(255, 255, 255, 0.28) !important;
-            border-radius: 20px !important;
-            padding: 1.6rem !important;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38) !important;
+            background: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 8px !important;
+            padding: 1.35rem !important;
         }
 
-        .stTextInput input, .stTextArea textarea, div[data-baseweb="select"] > div {
-            background: rgba(15, 23, 42, 0.55) !important;
-            color: #f8fafc !important;
-            border: 1px solid rgba(255, 255, 255, 0.16) !important;
-            border-radius: 10px !important;
-        }
-
-        /* Progress Bar Styling */
         .stProgress > div > div > div > div {
-            background: linear-gradient(90deg, #667eea 0%, #c084fc 100%) !important;
+            background-color: #1e3a8a !important;
         }
 
-        /* Glass Footer */
-        .glass-footer {
-            margin-top: 3rem;
-            padding: 1.5rem;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-top: 1px solid rgba(255, 255, 255, 0.22);
-            color: #cbd5e1;
-            border-radius: 16px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        /* Office Footer */
+        .office-footer {
+            margin-top: 2.5rem;
+            padding: 1rem 1.25rem;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            color: #475569;
+            font-size: 0.88rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.75rem;
         }
     </style>
     """,
@@ -483,24 +419,24 @@ def send_email_notification(name: str, email: str, subject: str, message: str) -
     return True
 
 
-# --- Glass Navbar with Hamburger Menu ---
+# --- Office Top Navigation Bar with Hamburger Popover ---
 nav_options = ["Home", "About", "Skills", "Experience", "Projects", "Contact"]
 if "active_section" not in st.session_state:
     st.session_state.active_section = "Home"
 
-header_left, header_right = st.columns([5, 1])
+header_left, header_right = st.columns([6, 1])
 
 with header_left:
     st.markdown(
-        '<div class="nav-brand-anchor" style="font-size:1.35rem;font-weight:800;'
-        'background:linear-gradient(90deg,#ffffff 0%,#a5b4fc 60%,#c084fc 100%);'
-        '-webkit-background-clip:text;-webkit-text-fill-color:transparent;">'
-        'VEDANT MAHAJAN</div>',
+        f'<div class="office-topbar-anchor" style="font-size:1.1rem;font-weight:800;color:#0f172a;">'
+        f'🏢 VEDANT MAHAJAN &nbsp;<span style="font-size:0.8rem;font-weight:600;color:#64748b;">'
+        f'/ {st.session_state.active_section}</span></div>',
         unsafe_allow_html=True,
     )
 
 with header_right:
-    with st.popover("☰", use_container_width=False):
+    with st.popover("☰ Menu", use_container_width=False):
+        st.caption("WORKSPACE SECTIONS")
         for section in nav_options:
             is_current = st.session_state.active_section == section
             if st.button(
@@ -517,12 +453,14 @@ with header_right:
 def render_hero():
     st.markdown(
         """
-        <div class="glass-hero">
+        <div class="office-hero">
+            <div class="office-eyebrow">Profile &amp; Operations Overview · Pune, India</div>
             <h1>Vedant Mahajan</h1>
-            <div class="hero-badge">✦ Developer &amp; Designer ✦</div>
-            <p class="hero-desc">
-                Passionate about creating beautiful, functional, and user-centered digital experiences.
-                I specialize in modern web technologies and love bringing ideas to life through code.
+            <div class="office-role">Developer &amp; Designer · Application Support · QA &amp; Data</div>
+            <p class="office-summary">
+                Passionate about creating reliable, functional, and user-centered digital solutions.
+                Experienced across web interfaces, data reporting, quality assurance, and enterprise
+                application support.
             </p>
         </div>
         """,
@@ -530,13 +468,13 @@ def render_hero():
     )
 
     resume_bytes, resume_filename, resume_mime = get_resume_file()
-    _, c1, c2, c3, _ = st.columns([1.2, 1.5, 1.5, 1.7, 1.2])
+    c1, c2, c3, _ = st.columns([1.4, 1.4, 1.7, 3.5])
     with c1:
-        if st.button("View My Work", type="primary", use_container_width=True):
+        if st.button("View Projects", type="primary", use_container_width=True):
             st.session_state.active_section = "Projects"
             st.rerun()
     with c2:
-        if st.button("Get In Touch", use_container_width=True):
+        if st.button("Contact Desk", use_container_width=True):
             st.session_state.active_section = "Contact"
             st.rerun()
     with c3:
@@ -550,67 +488,71 @@ def render_hero():
 
 
 def render_about():
-    st.markdown('<div class="section-heading">About Me</div>', unsafe_allow_html=True)
-    left, right = st.columns([1, 2.2], gap="large")
+    st.markdown('<div class="office-section-title">About &amp; Key Metrics</div>', unsafe_allow_html=True)
+    left, right = st.columns([1, 2.3], gap="large")
 
     with left:
+        st.markdown('<div class="office-card" style="text-align:center;">', unsafe_allow_html=True)
         if os.path.exists("profile-photo.jpg"):
             st.image("profile-photo.jpg", caption="Vedant Mahajan", use_container_width=True)
         else:
             st.markdown(
                 """
-                <div style="width:190px;height:190px;border-radius:50%;margin:0 auto;
-                            background:linear-gradient(135deg,rgba(102,126,234,0.55),rgba(118,75,162,0.55));
-                            backdrop-filter:blur(16px);
-                            border:2px solid rgba(255,255,255,0.35);
-                            box-shadow:0 20px 40px rgba(0,0,0,0.45), inset 0 2px 6px rgba(255,255,255,0.4);
-                            display:flex;align-items:center;justify-content:center;
-                            color:white;font-size:3.2rem;font-weight:800;">
+                <div style="width:130px;height:130px;border-radius:10px;margin:0 auto 0.9rem auto;
+                            background:#1e3a8a;display:flex;align-items:center;justify-content:center;
+                            color:#ffffff;font-size:2.4rem;font-weight:800;">
                     VM
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
+        st.markdown(
+            """
+            <div style="font-weight:700;color:#0f172a;">Vedant Mahajan</div>
+            <div style="font-size:0.85rem;color:#64748b;">Pune, Maharashtra</div>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.markdown("</div>", unsafe_allow_html=True)
 
     with right:
         st.markdown(
             """
-            <div class="glass-card" style="margin-bottom:1.2rem;">
-                <p style="color:#e2e8f0;line-height:1.75;margin-bottom:0.8rem;">
-                    Hello! I'm Vedant, a passionate developer with over 1 year of experience in creating
-                    digital solutions that make a difference. I enjoy turning complex problems into simple,
-                    beautiful, and intuitive solutions.
+            <div class="office-card" style="margin-bottom:1rem;">
+                <p style="color:#334155;line-height:1.7;margin-bottom:0.75rem;">
+                    Hello! I'm Vedant, a developer with over 1 year of hands-on experience building
+                    practical digital solutions and supporting business workflows. I focus on turning
+                    complex operational requirements into clear, maintainable software.
                 </p>
-                <p style="color:#e2e8f0;line-height:1.75;margin-bottom:0.8rem;">
-                    When I'm not coding, you can find me exploring new technologies, contributing to
-                    open-source projects, or sharing my knowledge through blog posts and mentoring.
-                    I believe in continuous learning and staying up-to-date with the latest industry trends.
+                <p style="color:#334155;line-height:1.7;margin-bottom:0.75rem;">
+                    Outside daily work, I explore new tools, contribute to projects, and document
+                    practical learnings so teams can move faster with fewer errors.
                 </p>
-                <p style="color:#e2e8f0;line-height:1.75;margin-bottom:0;">
-                    My goal is to create impactful applications that solve real-world problems while
-                    delivering exceptional user experiences.
+                <p style="color:#334155;line-height:1.7;margin-bottom:0;">
+                    My goal is to deliver dependable applications and smooth user experiences across
+                    every stage of the product lifecycle.
                 </p>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-        s1, s2, s3 = st.columns(3)
-        for col, num, lbl in [
-            (s1, "3+", "Projects Completed"),
-            (s2, "1+", "Years Experience"),
-            (s3, "7+", "Happy Clients"),
+        k1, k2, k3 = st.columns(3)
+        for col, val, lbl in [
+            (k1, "3+", "Projects Delivered"),
+            (k2, "1+", "Years Experience"),
+            (k3, "7+", "Clients / Stakeholders"),
         ]:
             with col:
                 st.markdown(
-                    f'<div class="glass-stat"><div class="stat-num">{num}</div>'
-                    f'<div class="stat-lbl">{lbl}</div></div>',
+                    f'<div class="office-kpi"><div class="kpi-value">{val}</div>'
+                    f'<div class="kpi-label">{lbl}</div></div>',
                     unsafe_allow_html=True,
                 )
 
 
 def render_skills():
-    st.markdown('<div class="section-heading">Skills &amp; Expertise</div>', unsafe_allow_html=True)
+    st.markdown('<div class="office-section-title">Skills &amp; Competency Matrix</div>', unsafe_allow_html=True)
     categories = list(SKILLS_DATA.items())
     row1 = st.columns(2, gap="large")
     row2 = st.columns(2, gap="large")
@@ -618,7 +560,7 @@ def render_skills():
 
     for col, (category, items) in zip(grid_cols, categories):
         with col:
-            st.markdown(f'<div class="glass-card"><h4>{category}</h4>', unsafe_allow_html=True)
+            st.markdown(f'<div class="office-card"><h4>{category}</h4>', unsafe_allow_html=True)
             for skill_name, pct in items:
                 st.markdown(f"**{skill_name}** — `{pct}%`")
                 st.progress(pct / 100.0)
@@ -626,15 +568,17 @@ def render_skills():
 
 
 def render_experience():
-    st.markdown('<div class="section-heading">Experience</div>', unsafe_allow_html=True)
+    st.markdown('<div class="office-section-title">Work Experience &amp; Tenure</div>', unsafe_allow_html=True)
     for exp in EXPERIENCE_DATA:
         st.markdown(
             f"""
-            <div class="glass-exp">
-                <div class="exp-date">{exp["period"]}</div>
-                <div class="exp-role">{exp["role"]}</div>
-                <div class="exp-company">{exp["company"]}</div>
-                <p style="margin-bottom:0;color:#cbd5e1;line-height:1.65;">{exp["summary"]}</p>
+            <div class="office-exp-item">
+                <div class="office-exp-header">
+                    <div class="office-exp-role">{exp["role"]}</div>
+                    <div class="office-exp-period">{exp["period"]}</div>
+                </div>
+                <div class="office-exp-org">{exp["company"]}</div>
+                <p style="margin-bottom:0;color:#334155;line-height:1.65;">{exp["summary"]}</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -642,10 +586,10 @@ def render_experience():
 
 
 def render_projects():
-    st.markdown('<div class="section-heading">Featured Projects</div>', unsafe_allow_html=True)
+    st.markdown('<div class="office-section-title">Project Deliverables</div>', unsafe_allow_html=True)
 
     all_tags = sorted({tag for p in PROJECTS_DATA for tag in p["tags"]})
-    selected_tag = st.selectbox("Filter projects by technology", ["All"] + all_tags)
+    selected_tag = st.selectbox("Filter by stack / tag", ["All"] + all_tags)
 
     filtered = (
         PROJECTS_DATA
@@ -656,17 +600,16 @@ def render_projects():
     p_cols = st.columns(len(filtered) if filtered else 1, gap="large")
     for col, proj in zip(p_cols, filtered):
         with col:
-            tags_html = "".join(f'<span class="tag-pill">{t}</span>' for t in proj["tags"])
+            tags_html = "".join(f'<span class="office-badge">{t}</span>' for t in proj["tags"])
             st.markdown(
                 f"""
-                <div class="glass-card" style="padding:0;overflow:hidden;">
-                    <div class="proj-banner">{proj["icon"]}</div>
-                    <div style="padding:1.5rem;">
-                        <h4>{proj["title"]}</h4>
-                        <p style="color:#cbd5e1;font-size:0.95rem;line-height:1.6;">{proj["desc"]}</p>
-                        <div style="margin-bottom:1.1rem;">{tags_html}</div>
-                        <a href="{proj["demo"]}" style="color:#a5b4fc;margin-right:1.2rem;font-weight:600;text-decoration:none;">Live Demo ↗</a>
-                        <a href="{proj["repo"]}" style="color:#c084fc;font-weight:600;text-decoration:none;">GitHub ↗</a>
+                <div class="office-card" style="padding:0;overflow:hidden;">
+                    <div class="office-proj-top">{proj["icon"]} &nbsp;{proj["title"]}</div>
+                    <div style="padding:1.2rem 1.35rem;">
+                        <p style="color:#475569;font-size:0.94rem;line-height:1.6;">{proj["desc"]}</p>
+                        <div style="margin-bottom:1rem;">{tags_html}</div>
+                        <a href="{proj["demo"]}" style="color:#1e3a8a;margin-right:1.1rem;font-weight:700;text-decoration:none;">Live Demo</a>
+                        <a href="{proj["repo"]}" style="color:#334155;font-weight:700;text-decoration:none;">Repository</a>
                     </div>
                 </div>
                 """,
@@ -675,18 +618,18 @@ def render_projects():
 
 
 def render_contact():
-    st.markdown('<div class="section-heading">Get In Touch</div>', unsafe_allow_html=True)
-    left, right = st.columns([1, 1.2], gap="large")
+    st.markdown('<div class="office-section-title">Contact &amp; Inquiry Desk</div>', unsafe_allow_html=True)
+    left, right = st.columns([1, 1.3], gap="large")
 
     with left:
         st.markdown(
             """
-            <div class="glass-contact">
-                <h3 style="margin-bottom:1.2rem;">Let's Work Together</h3>
-                <p><strong>📧 Email:</strong> vedantmahajan1508@gmail.com</p>
-                <p><strong>📱 Phone:</strong> +91 9011985318</p>
-                <p><strong>📍 Location:</strong> Pune</p>
-                <p><strong>💼 LinkedIn:</strong> linkedin.com/in/vedant-mahajan-b18235354</p>
+            <div class="office-directory">
+                <h3 style="margin-bottom:1rem;">Direct Contact</h3>
+                <p><strong>Email:</strong> vedantmahajan1508@gmail.com</p>
+                <p><strong>Phone:</strong> +91 9011985318</p>
+                <p><strong>Location:</strong> Pune, India</p>
+                <p style="margin-bottom:0;"><strong>LinkedIn:</strong> linkedin.com/in/vedant-mahajan-b18235354</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -694,12 +637,12 @@ def render_contact():
 
     with right:
         with st.form("contact_form", clear_on_submit=True):
-            name = st.text_input("Name *")
-            email = st.text_input("Email *")
+            name = st.text_input("Full Name *")
+            email = st.text_input("Work / Personal Email *")
             subject = st.text_input("Subject")
             message = st.text_area("Message *", height=120)
             submitted = st.form_submit_button(
-                "Send Message", type="primary", use_container_width=True
+                "Submit Inquiry", type="primary", use_container_width=True
             )
 
             if submitted:
@@ -712,29 +655,29 @@ def render_contact():
                     try:
                         emailed = send_email_notification(name, email, subject, message)
                         if emailed:
-                            st.success("Message sent to Vedant's email and saved!")
+                            st.success("Inquiry logged and emailed successfully.")
                         else:
-                            st.success("Thank you for your message! Saved to Vedant's inbox.")
+                            st.success("Inquiry logged to local inbox.")
                     except Exception as e:
-                        st.warning(f"Message saved locally, though email delivery failed: {e}")
+                        st.warning(f"Inquiry saved locally, but email delivery failed: {e}")
 
-    with st.expander("🔒 Admin: View Saved Contact Messages"):
-        admin_pass = st.text_input("Admin Password", type="password", key="admin_pwd")
+    with st.expander("🔒 Admin Inbox — View Logged Submissions"):
+        admin_pass = st.text_input("Admin Passcode", type="password", key="admin_pwd")
         expected_pass = st.secrets.get("ADMIN_PASSWORD", "vedant123")
         if admin_pass == expected_pass:
             if os.path.exists(SUBMISSIONS_FILE):
                 df = pd.read_csv(SUBMISSIONS_FILE)
                 st.dataframe(df, use_container_width=True)
                 st.download_button(
-                    "Download Messages CSV",
+                    "Export Submissions CSV",
                     data=df.to_csv(index=False).encode("utf-8"),
                     file_name="contact_submissions.csv",
                     mime="text/csv",
                 )
             else:
-                st.info("No messages submitted yet.")
+                st.info("No submissions recorded yet.")
         elif admin_pass:
-            st.error("Incorrect password.")
+            st.error("Invalid passcode.")
 
 
 # --- Main View Router ---
@@ -758,12 +701,12 @@ elif active == "Projects":
 elif active == "Contact":
     render_contact()
 
-# --- Glass Footer ---
+# --- Office Footer ---
 st.markdown(
     """
-    <div class="glass-footer">
-        <div style="margin-bottom:0.5rem;">📧 Email &nbsp;|&nbsp; 💼 LinkedIn &nbsp;|&nbsp; 🐙 GitHub &nbsp;|&nbsp; 🐦 Twitter</div>
-        <div>&copy; 2025 Vedant Mahajan. All rights reserved.</div>
+    <div class="office-footer">
+        <div><strong>VEDANT MAHAJAN</strong> · Developer &amp; Designer</div>
+        <div>&copy; 2026 Vedant Mahajan. All rights reserved.</div>
     </div>
     """,
     unsafe_allow_html=True,
