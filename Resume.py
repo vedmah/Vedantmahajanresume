@@ -8,7 +8,7 @@ import streamlit as st
 
 st.set_page_config(
     page_title="Vedant Mahajan - Portfolio",
-    page_icon="💼",
+    page_icon="💎",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -16,132 +16,322 @@ st.set_page_config(
 SUBMISSIONS_FILE = "contact_submissions.csv"
 RESUME_PDF_PATH = "resume.pdf"
 
-# --- Custom CSS ---
+# --- 3D Glassmorphism Theme & Layout CSS ---
 st.markdown(
     """
     <style>
+        /* Cosmic Mesh Canvas so Glassmorphism pops */
+        .stApp {
+            background:
+                radial-gradient(circle at 15% 15%, rgba(102, 126, 234, 0.28) 0%, transparent 42%),
+                radial-gradient(circle at 85% 25%, rgba(118, 75, 162, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.16) 0%, transparent 50%),
+                linear-gradient(160deg, #090d16 0%, #111827 50%, #0b0f19 100%) !important;
+            color: #f1f5f9 !important;
+        }
+
         .main .block-container {
-            padding-top: 2rem;
+            padding-top: 1.5rem;
             padding-bottom: 3rem;
             max-width: 1150px;
         }
-        .hero-box {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 3.5rem 2.5rem;
-            border-radius: 18px;
-            text-align: center;
+
+        /* Keep Header + Hamburger Menu on 1 horizontal row on mobile */
+        div[data-testid="stHorizontalBlock"]:has(.nav-brand-anchor) {
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-top: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 16px;
+            padding: 0.65rem 1.2rem;
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
             margin-bottom: 1.5rem;
-            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.25);
         }
-        .hero-box h1 {
-            color: white !important;
-            font-size: 3rem;
+        div[data-testid="stHorizontalBlock"]:has(.nav-brand-anchor) > div:first-child {
+            flex: 1 1 auto !important;
+            min-width: 0 !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(.nav-brand-anchor) > div:last-child {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            min-width: fit-content !important;
+        }
+
+        /* 3D Glass Hero Card */
+        .glass-hero {
+            position: relative;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.12) 0%,
+                rgba(255, 255, 255, 0.04) 100%
+            );
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-radius: 24px;
+            padding: 3.5rem 2.2rem;
+            text-align: center;
+            margin-bottom: 1.6rem;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-top: 1.5px solid rgba(255, 255, 255, 0.35);
+            border-left: 1.5px solid rgba(255, 255, 255, 0.25);
+            box-shadow:
+                0 25px 50px -12px rgba(0, 0, 0, 0.55),
+                0 0 40px rgba(102, 126, 234, 0.18),
+                inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .glass-hero:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 32px 60px -12px rgba(0, 0, 0, 0.65),
+                0 0 55px rgba(118, 75, 162, 0.28),
+                inset 0 1px 1px rgba(255, 255, 255, 0.4);
+        }
+        .glass-hero h1 {
+            color: #ffffff !important;
+            font-size: 3.1rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
             margin-bottom: 0.4rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
         }
-        .hero-subtitle {
-            font-size: 1.35rem;
-            font-weight: 500;
-            opacity: 0.95;
-            margin-bottom: 1rem;
+        .hero-badge {
+            display: inline-block;
+            padding: 0.35rem 1.1rem;
+            border-radius: 999px;
+            background: rgba(102, 126, 234, 0.22);
+            border: 1px solid rgba(165, 180, 252, 0.35);
+            color: #c7d2fe;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 1.1rem;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
         .hero-desc {
-            max-width: 720px;
-            margin: 0 auto 1.2rem auto;
+            max-width: 700px;
+            margin: 0 auto;
             font-size: 1.05rem;
-            opacity: 0.9;
-            line-height: 1.65;
+            color: #cbd5e1;
+            line-height: 1.7;
         }
+
+        /* Section Headings */
         .section-heading {
             font-size: 2rem;
+            font-weight: 800;
+            margin: 2.5rem 0 1.3rem 0;
+            background: linear-gradient(90deg, #ffffff 0%, #a5b4fc 55%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        /* Generic 3D Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 20px;
+            padding: 1.6rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-top: 1px solid rgba(255, 255, 255, 0.28);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow:
+                0 16px 36px rgba(0, 0, 0, 0.38),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            height: 100%;
+        }
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(165, 180, 252, 0.45);
+            box-shadow:
+                0 24px 48px rgba(0, 0, 0, 0.5),
+                0 0 28px rgba(102, 126, 234, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        }
+        .glass-card h4 {
+            color: #ffffff !important;
+            margin-bottom: 0.8rem;
             font-weight: 700;
-            margin: 2.2rem 0 1.2rem 0;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* 3D Glass Stat Pill */
+        .glass-stat {
+            background: linear-gradient(145deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-top: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 16px;
+            padding: 1.1rem 0.8rem;
+            text-align: center;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+            transition: transform 0.25s ease;
+        }
+        .glass-stat:hover {
+            transform: translateY(-4px);
+        }
+        .stat-num {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .info-card {
-            background: #ffffff;
-            border: 1px solid #eceff4;
-            border-radius: 14px;
-            padding: 1.5rem;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-            height: 100%;
-        }
-        .stat-card {
-            background: #f8f9fa;
-            border-left: 4px solid #667eea;
-            border-radius: 10px;
-            padding: 1.1rem;
-            text-align: center;
-        }
-        .stat-num {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: #667eea;
-        }
         .stat-lbl {
-            color: #555;
-            font-size: 0.9rem;
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            margin-top: 0.2rem;
         }
-        .exp-card {
-            background: #ffffff;
-            border-left: 4px solid #667eea;
-            border-radius: 10px;
-            padding: 1.4rem 1.6rem;
-            margin-bottom: 1.2rem;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+
+        /* 3D Glass Experience Timeline Card */
+        .glass-exp {
+            background: rgba(255, 255, 255, 0.055);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 18px;
+            padding: 1.5rem 1.8rem;
+            margin-bottom: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-left: 4px solid #818cf8;
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow:
+                0 14px 32px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-exp:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 20px 42px rgba(0, 0, 0, 0.45),
+                0 0 24px rgba(129, 140, 248, 0.18);
         }
         .exp-date {
-            color: #667eea;
+            color: #a5b4fc;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
+            letter-spacing: 0.4px;
         }
         .exp-role {
-            font-size: 1.25rem;
+            font-size: 1.3rem;
             font-weight: 700;
-            color: #222;
-            margin: 0.2rem 0;
+            color: #ffffff;
+            margin: 0.25rem 0;
         }
         .exp-company {
-            color: #666;
+            color: #94a3b8;
             font-weight: 500;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.65rem;
         }
+
+        /* Project Banner & Glass Tags */
         .proj-banner {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(
+                135deg,
+                rgba(102, 126, 234, 0.45) 0%,
+                rgba(118, 75, 162, 0.45) 100%
+            );
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
             color: white;
-            font-size: 2.6rem;
+            font-size: 2.8rem;
             text-align: center;
-            padding: 1.4rem;
-            border-radius: 12px 12px 0 0;
+            padding: 1.5rem;
+            text-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
         }
         .tag-pill {
             display: inline-block;
-            background: #f1f3f8;
-            color: #667eea;
-            padding: 0.22rem 0.65rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #c7d2fe;
+            padding: 0.24rem 0.7rem;
             border-radius: 999px;
             font-size: 0.78rem;
             font-weight: 600;
-            margin: 0.15rem 0.2rem 0.15rem 0;
+            margin: 0.18rem 0.25rem 0.18rem 0;
         }
-        .contact-panel {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+
+        /* Contact Glass Panel */
+        .glass-contact {
+            background: linear-gradient(
+                145deg,
+                rgba(102, 126, 234, 0.24) 0%,
+                rgba(118, 75, 162, 0.24) 100%
+            );
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-top: 1.5px solid rgba(255, 255, 255, 0.32);
+            border-radius: 20px;
             padding: 2rem;
-            border-radius: 14px;
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
         }
-        .contact-panel h3, .contact-panel h4, .contact-panel p {
-            color: white !important;
+        .glass-contact h3, .glass-contact p {
+            color: #ffffff !important;
         }
-        .footer-box {
+
+        /* Glassify Native Streamlit Buttons, Forms & Inputs */
+        .stButton > button, .stDownloadButton > button, div[data-testid="stPopover"] > button {
+            background: rgba(255, 255, 255, 0.08) !important;
+            backdrop-filter: blur(14px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.35) !important;
+            color: #ffffff !important;
+            border-radius: 12px !important;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28) !important;
+            transition: all 0.25s ease !important;
+        }
+        .stButton > button:hover, .stDownloadButton > button:hover, div[data-testid="stPopover"] > button:hover {
+            transform: translateY(-2px) !important;
+            background: rgba(102, 126, 234, 0.32) !important;
+            border-color: rgba(165, 180, 252, 0.55) !important;
+            box-shadow: 0 12px 26px rgba(102, 126, 234, 0.35) !important;
+        }
+        .stButton > button[kind="primary"] {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.75), rgba(118, 75, 162, 0.75)) !important;
+            border: 1px solid rgba(255, 255, 255, 0.35) !important;
+        }
+
+        div[data-testid="stForm"] {
+            background: rgba(255, 255, 255, 0.055) !important;
+            backdrop-filter: blur(18px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.28) !important;
+            border-radius: 20px !important;
+            padding: 1.6rem !important;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38) !important;
+        }
+
+        .stTextInput input, .stTextArea textarea, div[data-baseweb="select"] > div {
+            background: rgba(15, 23, 42, 0.55) !important;
+            color: #f8fafc !important;
+            border: 1px solid rgba(255, 255, 255, 0.16) !important;
+            border-radius: 10px !important;
+        }
+
+        /* Progress Bar Styling */
+        .stProgress > div > div > div > div {
+            background: linear-gradient(90deg, #667eea 0%, #c084fc 100%) !important;
+        }
+
+        /* Glass Footer */
+        .glass-footer {
             margin-top: 3rem;
             padding: 1.5rem;
-            background: #222;
-            color: #eee;
-            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            color: #cbd5e1;
+            border-radius: 16px;
             text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
     </style>
     """,
@@ -232,7 +422,6 @@ PROJECTS_DATA = [
 
 # --- Backend Helpers ---
 def get_resume_file():
-    """Loads resume.pdf if present, otherwise builds a clean text resume fallback."""
     if os.path.exists(RESUME_PDF_PATH):
         with open(RESUME_PDF_PATH, "rb") as f:
             return f.read(), "Vedant_Mahajan_Resume.pdf", "application/pdf"
@@ -255,7 +444,6 @@ def get_resume_file():
 
 
 def save_submission_to_csv(name: str, email: str, subject: str, message: str):
-    """Appends contact form messages to a local CSV file."""
     file_exists = os.path.isfile(SUBMISSIONS_FILE)
     with open(SUBMISSIONS_FILE, mode="a", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
@@ -273,7 +461,6 @@ def save_submission_to_csv(name: str, email: str, subject: str, message: str):
 
 
 def send_email_notification(name: str, email: str, subject: str, message: str) -> bool:
-    """Sends an email via Gmail SMTP if secrets are configured in .streamlit/secrets.toml."""
     if "SMTP_EMAIL" not in st.secrets or "SMTP_APP_PASSWORD" not in st.secrets:
         return False
 
@@ -295,39 +482,18 @@ def send_email_notification(name: str, email: str, subject: str, message: str) -
         smtp.send_message(msg)
     return True
 
-# --- Top Navigation Bar (Compact Hamburger Popover) ---
+
+# --- Glass Navbar with Hamburger Menu ---
 nav_options = ["Home", "About", "Skills", "Experience", "Projects", "Contact"]
 if "active_section" not in st.session_state:
     st.session_state.active_section = "Home"
-
-# Keep brand title and ☰ button on a single horizontal row even on mobile
-st.markdown(
-    """
-    <style>
-        div[data-testid="stHorizontalBlock"]:has(.nav-brand-anchor) {
-            flex-wrap: nowrap !important;
-            align-items: center !important;
-        }
-        div[data-testid="stHorizontalBlock"]:has(.nav-brand-anchor) > div:first-child {
-            flex: 1 1 auto !important;
-            min-width: 0 !important;
-        }
-        div[data-testid="stHorizontalBlock"]:has(.nav-brand-anchor) > div:last-child {
-            flex: 0 0 auto !important;
-            width: auto !important;
-            min-width: fit-content !important;
-        }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
 
 header_left, header_right = st.columns([5, 1])
 
 with header_left:
     st.markdown(
         '<div class="nav-brand-anchor" style="font-size:1.35rem;font-weight:800;'
-        'background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);'
+        'background:linear-gradient(90deg,#ffffff 0%,#a5b4fc 60%,#c084fc 100%);'
         '-webkit-background-clip:text;-webkit-text-fill-color:transparent;">'
         'VEDANT MAHAJAN</div>',
         unsafe_allow_html=True,
@@ -346,17 +512,14 @@ with header_right:
                 st.session_state.active_section = section
                 st.rerun()
 
-st.divider()
-
-
 
 # --- UI Sections ---
 def render_hero():
     st.markdown(
         """
-        <div class="hero-box">
+        <div class="glass-hero">
             <h1>Vedant Mahajan</h1>
-            <div class="hero-subtitle">Developer &amp; Designer</div>
+            <div class="hero-badge">✦ Developer &amp; Designer ✦</div>
             <p class="hero-desc">
                 Passionate about creating beautiful, functional, and user-centered digital experiences.
                 I specialize in modern web technologies and love bringing ideas to life through code.
@@ -396,10 +559,13 @@ def render_about():
         else:
             st.markdown(
                 """
-                <div style="width:180px;height:180px;border-radius:50%;margin:0 auto;
-                            background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+                <div style="width:190px;height:190px;border-radius:50%;margin:0 auto;
+                            background:linear-gradient(135deg,rgba(102,126,234,0.55),rgba(118,75,162,0.55));
+                            backdrop-filter:blur(16px);
+                            border:2px solid rgba(255,255,255,0.35);
+                            box-shadow:0 20px 40px rgba(0,0,0,0.45), inset 0 2px 6px rgba(255,255,255,0.4);
                             display:flex;align-items:center;justify-content:center;
-                            color:white;font-size:3rem;font-weight:700;">
+                            color:white;font-size:3.2rem;font-weight:800;">
                     VM
                 </div>
                 """,
@@ -407,19 +573,26 @@ def render_about():
             )
 
     with right:
-        st.write(
-            "Hello! I'm Vedant, a passionate developer with over 1 year of experience in creating "
-            "digital solutions that make a difference. I enjoy turning complex problems into simple, "
-            "beautiful, and intuitive solutions."
-        )
-        st.write(
-            "When I'm not coding, you can find me exploring new technologies, contributing to "
-            "open-source projects, or sharing my knowledge through blog posts and mentoring. "
-            "I believe in continuous learning and staying up-to-date with the latest industry trends."
-        )
-        st.write(
-            "My goal is to create impactful applications that solve real-world problems while "
-            "delivering exceptional user experiences."
+        st.markdown(
+            """
+            <div class="glass-card" style="margin-bottom:1.2rem;">
+                <p style="color:#e2e8f0;line-height:1.75;margin-bottom:0.8rem;">
+                    Hello! I'm Vedant, a passionate developer with over 1 year of experience in creating
+                    digital solutions that make a difference. I enjoy turning complex problems into simple,
+                    beautiful, and intuitive solutions.
+                </p>
+                <p style="color:#e2e8f0;line-height:1.75;margin-bottom:0.8rem;">
+                    When I'm not coding, you can find me exploring new technologies, contributing to
+                    open-source projects, or sharing my knowledge through blog posts and mentoring.
+                    I believe in continuous learning and staying up-to-date with the latest industry trends.
+                </p>
+                <p style="color:#e2e8f0;line-height:1.75;margin-bottom:0;">
+                    My goal is to create impactful applications that solve real-world problems while
+                    delivering exceptional user experiences.
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
         s1, s2, s3 = st.columns(3)
@@ -430,7 +603,7 @@ def render_about():
         ]:
             with col:
                 st.markdown(
-                    f'<div class="stat-card"><div class="stat-num">{num}</div>'
+                    f'<div class="glass-stat"><div class="stat-num">{num}</div>'
                     f'<div class="stat-lbl">{lbl}</div></div>',
                     unsafe_allow_html=True,
                 )
@@ -445,9 +618,9 @@ def render_skills():
 
     for col, (category, items) in zip(grid_cols, categories):
         with col:
-            st.markdown(f'<div class="info-card"><h4>{category}</h4>', unsafe_allow_html=True)
+            st.markdown(f'<div class="glass-card"><h4>{category}</h4>', unsafe_allow_html=True)
             for skill_name, pct in items:
-                st.markdown(f"**{skill_name}** — {pct}%")
+                st.markdown(f"**{skill_name}** — `{pct}%`")
                 st.progress(pct / 100.0)
             st.markdown("</div>", unsafe_allow_html=True)
 
@@ -457,11 +630,11 @@ def render_experience():
     for exp in EXPERIENCE_DATA:
         st.markdown(
             f"""
-            <div class="exp-card">
+            <div class="glass-exp">
                 <div class="exp-date">{exp["period"]}</div>
                 <div class="exp-role">{exp["role"]}</div>
                 <div class="exp-company">{exp["company"]}</div>
-                <p style="margin-bottom:0;color:#444;">{exp["summary"]}</p>
+                <p style="margin-bottom:0;color:#cbd5e1;line-height:1.65;">{exp["summary"]}</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -486,14 +659,14 @@ def render_projects():
             tags_html = "".join(f'<span class="tag-pill">{t}</span>' for t in proj["tags"])
             st.markdown(
                 f"""
-                <div class="info-card" style="padding:0;overflow:hidden;">
+                <div class="glass-card" style="padding:0;overflow:hidden;">
                     <div class="proj-banner">{proj["icon"]}</div>
-                    <div style="padding:1.4rem;">
+                    <div style="padding:1.5rem;">
                         <h4>{proj["title"]}</h4>
-                        <p style="color:#555;font-size:0.95rem;">{proj["desc"]}</p>
-                        <div style="margin-bottom:1rem;">{tags_html}</div>
-                        <a href="{proj["demo"]}" style="margin-right:1rem;font-weight:600;">Live Demo</a>
-                        <a href="{proj["repo"]}" style="font-weight:600;">GitHub</a>
+                        <p style="color:#cbd5e1;font-size:0.95rem;line-height:1.6;">{proj["desc"]}</p>
+                        <div style="margin-bottom:1.1rem;">{tags_html}</div>
+                        <a href="{proj["demo"]}" style="color:#a5b4fc;margin-right:1.2rem;font-weight:600;text-decoration:none;">Live Demo ↗</a>
+                        <a href="{proj["repo"]}" style="color:#c084fc;font-weight:600;text-decoration:none;">GitHub ↗</a>
                     </div>
                 </div>
                 """,
@@ -508,8 +681,8 @@ def render_contact():
     with left:
         st.markdown(
             """
-            <div class="contact-panel">
-                <h3>Let's Work Together</h3>
+            <div class="glass-contact">
+                <h3 style="margin-bottom:1.2rem;">Let's Work Together</h3>
                 <p><strong>📧 Email:</strong> vedantmahajan1508@gmail.com</p>
                 <p><strong>📱 Phone:</strong> +91 9011985318</p>
                 <p><strong>📍 Location:</strong> Pune</p>
@@ -545,7 +718,6 @@ def render_contact():
                     except Exception as e:
                         st.warning(f"Message saved locally, though email delivery failed: {e}")
 
-    # Admin Inbox Viewer
     with st.expander("🔒 Admin: View Saved Contact Messages"):
         admin_pass = st.text_input("Admin Password", type="password", key="admin_pwd")
         expected_pass = st.secrets.get("ADMIN_PASSWORD", "vedant123")
@@ -586,14 +758,13 @@ elif active == "Projects":
 elif active == "Contact":
     render_contact()
 
-# --- Footer ---
+# --- Glass Footer ---
 st.markdown(
     """
-    <div class="footer-box">
+    <div class="glass-footer">
         <div style="margin-bottom:0.5rem;">📧 Email &nbsp;|&nbsp; 💼 LinkedIn &nbsp;|&nbsp; 🐙 GitHub &nbsp;|&nbsp; 🐦 Twitter</div>
         <div>&copy; 2025 Vedant Mahajan. All rights reserved.</div>
     </div>
     """,
     unsafe_allow_html=True,
 )
-
