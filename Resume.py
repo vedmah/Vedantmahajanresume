@@ -274,133 +274,261 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# --- Portfolio Data ---
-SKILLS_DATA = {
-    "Frontend Development": [("HTML", 90), ("JavaScript", 80), ("CSS/SCSS", 85)],
-    "Backend Development": [("SQL", 88), ("Python", 80), ("MongoDB", 75)],
-    "Design & Tools": [("Visual Studio", 82), ("Figma", 85), ("Git", 90)],
-    "QA Testing": [("Manual", 90), ("Automation", 85), ("QA Selenium", 70)],
-}
+# Hero Section
+col1, col2 = st.columns(2, gap="medium")
+with col1:
+    st.title("👨‍💻 Vedant Bhushan Mahajan")
+    st.subheader("Software Developer | QA Tester | Python, AI-ML Engineer| https://www.linkedin.com/in/vedant-mahajan-b18235354")
+    st.markdown("**📍 Pune, India** | **📞** +91 9011985318 | **📧** mahajanvedant683@gmail.com | [github.com/vedmah](https://github.com/vedmah)")
+with col2:
+    st.title("Professional Summary")
+    st.markdown("Software Developer and QA professional with experience spanning web/backend development, software testing, and application support. Skilled in Python, SQL, and REST API development, with hands-on experience in manual and regression testing, defect tracking, and release quality assurance across the full development-to-deployment cycle. Also experienced building Generative AI applications using LangChain, FAISS, and Hugging Face, and deploying on streamlit.")
 
-EXPERIENCE_DATA = [
-    {
-        "period": "Apr 2025 - Aug 2025",
-        "role": "Application Support Engineer",
-        "company": "Bajaj Finserv Pune",
-        "summary": (
-            "Monitored production applications, ensured service reliability, and conducted root "
-            "cause analysis on recurring incidents for enterprise workflows."
+st.divider()
+
+# Education | Skills + Certifications
+col1, col2 = st.columns(2, gap="medium")
+
+with col1:
+    st.header("🎓 Education")
+
+    education_cards = [
+        (
+            "Master of Computer Applications (MCA)",
+            "MES Institute of Management and Career Courses (IMCC), Pune",
+            "Advanced concepts in computer application, software development, and modern IT technologies."
         ),
-    },
-    {
-        "period": "Sep 2025 - Present",
-        "role": "Website Developer",
-        "company": "ThinkTrans Technologies Pune",
-        "summary": (
-            "Designing, developing, and maintaining responsive, cross-browser-compatible websites "
-            "using Python frameworks and modern front-end libraries."
-        ),
-    },
-]
-
-PROJECTS_DATA = [
-    {
-        "icon": "🛒",
-        "title": "E-Commerce Platform",
-        "desc": (
-            "A full-featured e-commerce solution with payment integration, inventory management, "
-            "and real-time analytics. Built for scalability and performance."
-        ),
-        "tags": ["React", "Node.js", "MongoDB", "Stripe"],
-        "demo": "#",
-        "repo": "#",
-    },
-    {
-        "icon": "💊",
-        "title": "Online Medical Shop",
-        "desc": (
-            "A comprehensive online pharmacy platform with medicine catalog, prescription upload, "
-            "order management, and secure payment integration. Features include medicine search, "
-            "dosage information, and home delivery tracking."
-        ),
-        "tags": ["HTML", "CSS", "SQL", "PHP"],
-        "demo": "#",
-        "repo": "#",
-    },
-    {
-        "icon": "🎨",
-        "title": "Design Portfolio Site",
-        "desc": (
-            "A stunning portfolio website for a creative agency featuring smooth animations, "
-            "interactive galleries, and optimized performance."
-        ),
-        "tags": ["HTML5", "CSS3", "JavaScript", "GSAP"],
-        "demo": "#",
-        "repo": "#",
-    },
-]
-
-
-# --- Backend Helpers ---
-def get_resume_file():
-    if os.path.exists(RESUME_PDF_PATH):
-        with open(RESUME_PDF_PATH, "rb") as f:
-            return f.read(), "Vedant_Mahajan_Resume.pdf", "application/pdf"
-
-    fallback_resume = (
-        "VEDANT MAHAJAN\n"
-        "Developer & Designer | Pune, India\n"
-        "Email: vedantmahajan1508@gmail.com | Phone: +91 9011985318\n"
-        "LinkedIn: linkedin.com/in/vedant-mahajan-b18235354\n\n"
-        "EXPERIENCE\n"
-        "- Website Developer | ThinkTrans Technologies Pune (Sep 2025 - Present)\n"
-        "- Application Support Engineer | Bajaj Finserv Pune (Apr 2025 - Aug 2025)\n\n"
-        "SKILLS\n"
-        "- Frontend: HTML, CSS/SCSS, JavaScript\n"
-        "- Backend & Data: Python, SQL, MongoDB\n"
-        "- QA & Tools: Manual & Automation Testing, Selenium, Figma, Git, Visual Studio\n"
-    )
-    return fallback_resume.encode("utf-8"), "Vedant_Mahajan_Resume.txt", "text/plain"
-
-
-def save_submission_to_csv(name: str, email: str, subject: str, message: str):
-    file_exists = os.path.isfile(SUBMISSIONS_FILE)
-    with open(SUBMISSIONS_FILE, mode="a", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-        if not file_exists:
-            writer.writerow(["Timestamp", "Name", "Email", "Subject", "Message"])
-        writer.writerow(
-            [
-                datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                name.strip(),
-                email.strip(),
-                subject.strip() or "(No Subject)",
-                message.strip(),
-            ]
+        (
+            "Bachelor of Science (B.Sc) Statistics",
+            "Shri Shivaji College, Akola",
+            "Mathematical modeling, statistical analysis, data interpretation techniques, and programming languages."
         )
+    ]
 
+    for degree, college, overview in education_cards:
+        st.markdown(f'''
+        <div class="cert-card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div style="flex: 1;">
+                    <h5 style="margin: 0 0 4px 0; font-size: 20px;">{degree}</h5>
+                    <p style="margin: 0 0 8px 0; opacity: 0.8; font-size: 17px;">{college}</p>
+                    <p style="margin: 0; opacity: 0.75; font-size: 15px;">{overview}</p>
+                </div>
+            </div>
+        </div>
+        ''', unsafe_allow_html=True)
 
-def send_email_notification(name: str, email: str, subject: str, message: str) -> bool:
-    if "SMTP_EMAIL" not in st.secrets or "SMTP_APP_PASSWORD" not in st.secrets:
-        return False
+    # Work Experience
+    st.header("🏢 Work Experience")
+    st.markdown("""
+    <div class="cert-card">
+        <h4>Website Developer</h4>
+        <p style="opacity: 0.8;">Think Trans Technologies [Pune] (Sep 2025 - Present)</p>
+        <p>Developed responsive, user-friendly, and performance-optimized websites and web applications using modern web technologies.</p>   
+    </div> 
+    <div class="cert-card">
+        <h4>Application Support Engineer</h4>
+        <p style="opacity: 0.8;">Bajaj Finserv [Atos] [Pune] (Apr 2025 - Aug 2025)</p>
+        <p>Worked on application testing, issue diagnostics, and fixing bugs alongside the core development team.</p>  
+    </div>
+    <div class="cert-card">
+        <h4>Software Engineer</h4>
+        <p style="opacity: 0.8;">AW Technologies [Gurgaon] (Mar 2024 - Mar 2025)</p>
+        <p>Developed and maintained backend modules and internal tools using Python, improving code reliability and maintainability.</p> 
+    </div>
+    <div class="cert-card">
+        <h4>Data Scientist</h4>
+        <p style="opacity: 0.8;">Elite Tech Solutions [Delhi] (Jan 2024 - Feb 2024)</p>
+        <p>Worked on data collection, preprocessing, analysis, visualization, and machine learning model development to solve business problems.</p> 
+    </div>
+    <div class="cert-card">
+        <h4>Software Tester</h4>
+        <p style="opacity: 0.8;">Codetech IT Solutions [Hyderabad] (Oct 2023 - Dec 2023)</p>
+        <p>Executed test cases, defect tracking, manual testing, and performance validation across application modules.</p> 
+    </div>
+    """, unsafe_allow_html=True)
 
-    sender = st.secrets["SMTP_EMAIL"]
-    app_password = st.secrets["SMTP_APP_PASSWORD"]
-    recipient = st.secrets.get("RECIPIENT_EMAIL", sender)
+    st.header("📜 Additional Certifications")
+    certifications_add = [
+        ("Software Testing [Automation]", "Seed Infotech",
+         "Advanced training in Software Testing and Test Automation covering Selenium WebDriver, Java, TestNG, Cucumber, and API testing.",
+         "https://github.com/vedmah/Software-Testing/blob/main/Merit_Certificate._vedant.pdf"), 
+        ("Advanced AI", "B10X",
+         "Practical applications of Artificial Intelligence, Generative AI, AI-assisted workflows, prompt engineering, and modern AI tools.",
+         "https://github.com/vedmah/Advanced-AI/tree/main"),
+        ("Model Context Protocol", "Anthropic",
+         "Designed and implemented MCP-based AI workflows enabling LLMs to interact with external tools, APIs, files, and structured data.",
+         "https://github.com/Vedmah/Model-Context-Protocol/tree/main")
+    ]
+    for cert, institute, information, cert_github in certifications_add:
+        st.markdown(f'''
+        <div class="cert-card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div style="flex: 1;">
+                    <h5 style="margin: 0 0 4px 0; font-size: 20px;">{cert}</h5>
+                    <p style="margin: 0 0 8px 0; opacity: 0.8; font-size: 17px;">{institute}</p>
+                    <p style="margin: 0; opacity: 0.75; font-size: 15px;">{information}</p>
+                </div>
+                <a href="{cert_github}" target="_blank"
+                   style="color:#60a5fa; text-decoration:none; font-size:17px; margin-left:15px; font-weight:bold; border-bottom:1px solid #60a5fa;">
+                   GITHUB →
+                </a>
+            </div>
+        </div>
+        ''', unsafe_allow_html=True)
 
-    msg = EmailMessage()
-    msg["Subject"] = f"Portfolio Contact: {subject or 'New Message'} — from {name}"
-    msg["From"] = sender
-    msg["To"] = recipient
-    msg["Reply-To"] = email
-    msg.set_content(
-        f"Name: {name}\nEmail: {email}\nSubject: {subject}\n\nMessage:\n{message}"
-    )
+with col2:
+    st.header("🛠️ Technical Skills")
+    skills = [
+        "Machine Learning", "Deep Learning", "Generative AI", "Agentic AI",   
+        "Manual Testing", "Quality Assurence", "Automation Testing", "Statistics" , "Defect Tracking", 
+        "AWS", "Azure",  "Python", "SQL", "DevOps", "Cloud Computing", "Tabelue"   
+  ]
+    skill_html = "".join([f'<div class="skill-badge">{s}</div>' for s in skills])
+    st.markdown(f'<div style="padding: 10px 0 20px 0;">{skill_html}</div>', unsafe_allow_html=True)
 
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
-        smtp.login(sender, app_password)
-        smtp.send_message(msg)
-    return True
+    st.header("📜 Certifications")
+    certifications = [
+        ("Python Certified Developer", "Decent Institute",
+         "Advanced proficiency in Python development, focusing on backend logic and automation.",
+         "https://github.com/vedmah/python-certification/blob/main/20251018_230150.jpg"),
+        ("Data Associate", "Symbiosis Skills",
+         "Professional University validated expertise in data lifecycle management, statistical analysis, and visualization.",
+         "https://github.com/vedmah/Data-Associate/blob/main/IMG-20260216-WA0019.jpg"),
+        ("Emerging Technologies", "Nasscom Future Skills Prime",
+         "Certified in industry-standard digital fluencies including foundational AI, Cybersecurity, and Cloud paradigms.",
+         "https://github.com/vedmah/Nasscom/blob/main/20260216_155501.jpg"),
+        ("Cloud Computing Fundamentals", "Codec Technologies",
+         "Gained core competency in cloud architecture models (IaaS/PaaS) and scalable deployment environments.",
+         "https://github.com/vedmah/cloud-computing/blob/main/20260216_155757.jpg"),
+        ("Master Azure", "Azurelib Academy",
+         "Comprehensive training in cloud architecture, deployment, and resource management.",
+         "https://github.com/vedmah/master-azure/blob/main/20260216_155828.jpg"),
+        ("Data Analyst AI Agent", "Analytics Vidhya",
+         "Developed autonomous AI agents for automated data processing and insight generation.",
+         "https://github.com/vedmah/AI-Agent/blob/main/Vedant%20Mahajan%20%20Agentic%20AI.pdf"),
+        ("AI-Powered DevOps", "KodeKloud",
+         "Specialized in automating CI/CD pipelines and infrastructure management using Generative AI.",
+         "https://github.com/vedmah/DevOps/tree/main"),
+        ("Data Analysis", "Deloitte",
+         "Created interactive dashboards in Tableau and classified data to draw business conclusions.",
+         "https://github.com/vedmah/Data-Analysis/blob/main/Delloite.pdf"),
+        ("Generative AI", "PrimePoint Institute",
+         "Specialized in Large Language Models (LLMs), LangChain, FAISS, and Hugging Face agentic workflows.",
+         "https://github.com/vedmah/Generative-AI/blob/main/Screenshot_20260320_184327_Gallery.jpg"),
+        ("Software Testing [Manual]", "Seed Infotech",
+         "Covers test case design, automated testing, defect lifecycle reporting, and QA fundamentals.",
+         "https://github.com/vedmah/Software-Testing/blob/main/Merit_Certificate._vedant.pdf")
+    ]
+
+    for cert, institute, information, cert_github in certifications:
+        st.markdown(f'''
+        <div class="cert-card">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div style="flex: 1;">
+                    <h5 style="margin: 0 0 4px 0; font-size: 20px;">{cert}</h5>
+                    <p style="margin: 0 0 8px 0; opacity: 0.8; font-size: 17px;">{institute}</p>
+                    <p style="margin: 0; opacity: 0.75; font-size: 15px;">{information}</p>
+                </div>
+                <a href="{cert_github}" target="_blank"
+                   style="color:#60a5fa; text-decoration:none; font-size:17px; margin-left:15px; font-weight:bold; border-bottom:1px solid #60a5fa;">
+                   GITHUB →
+                </a>
+            </div>
+        </div>
+        ''', unsafe_allow_html=True)
+
+st.divider()
+
+# Featured Projects
+st.header("🚀 Featured Live Projects")
+projects = [
+    ("✈️ Traveling Website", "https://traveling-website-62stfwnkkkpmefhrmesgp6.streamlit.app/"),
+    ("🏥 MediCare", "https://medicare-mlq8udqht97wyuu4fuwiyz.streamlit.app/"),
+    ("⚡ MCP AI Client", "https://mcp-project.streamlit.app/"),
+    ("☁️ Cloud Storage", "https://cloudvedant.streamlit.app/"),
+    ("💹 Trading Website", "https://tradingapp-akwnhhmxwyboxd8ynirzrg.streamlit.app/"),
+    ("💼 WorkSpace Pro", "https://workspace-pro-hawscdaxwazwzeyvhcms3m.streamlit.app/"),
+    ("🎯 Regression Model", "https://regression-modelpy-pumapp9dx7mshvqsgei7y45.streamlit.app/"),
+    ("🤖 Multi-LLM Chatbot", "https://chatbot-ekydayalzkrvbpz9giu3nu.streamlit.app/"),
+    ("🎵 Marathi Music App", "https://marathi-music-website-zupiqfzbw5fkhnva42admx.streamlit.app/"),
+]
+
+cols_proj = st.columns(3, gap="medium")
+for idx, (name, link) in enumerate(projects):
+    with cols_proj[idx % 3]:
+        st.markdown(f"""
+        <div class="cert-card" style="text-align: center; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <h5 style="margin-bottom: 10px;">{name}</h5>
+                <p style="font-size: 14px; opacity: 0.9;">Interactive Web Application</p>
+            </div>
+            <a href="{link}" target="_blank" class="project-btn">View Project 🔗</a>
+        </div>
+        """, unsafe_allow_html=True)
+
+st.divider()
+
+# Activities & Extracurriculars
+st.header("🎭 Activities & Interests")  
+organizations = ["Singer & Composer (4 Exams of Classical/Vocal Singing completed)", "District Level Badminton Player"] 
+cols_act = st.columns(2)
+for idx, org in enumerate(organizations):
+    with cols_act[idx]:
+        st.markdown(f"""
+        <div class="cert-card" style="padding: 20px; text-align: center;">
+            <p style="margin: 0; font-size: 16px; font-weight: 600;">{org}</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+st.divider()   
+
+# Contact Form
+st.header("📧 Get In Touch")
+st.markdown("**Have a project in mind or looking to hire? Send me a direct message!**")     
+
+with st.container():
+    col1, col2 = st.columns([2, 1], gap="medium")
+    
+    with col1:
+        name = st.text_input("Full Name", placeholder="Enter your full name")
+        email = st.text_input("Email Address", placeholder="your.email@example.com")
+        subject = st.text_input("Subject", placeholder="Project collaboration, Job opportunity, etc.")
+        
+        message = st.text_area(
+            "Message", 
+            placeholder="Tell me about your project requirements...", 
+            height=120
+        )
+        
+        if st.button("Send Message 🚀", type="primary", use_container_width=True):
+            if name and email and message:
+                st.success("✅ **Thank you for reaching out!** Your message has been submitted.")
+                st.balloons()
+            else:
+                st.error("❌ **Please fill in all required fields before submitting.**")
+    
+    with col2:
+        st.markdown("""
+        ### 📱 **Contact Info**
+        **Vedant Mahajan**  
+        *Software Developer | QA Specialist*
+        
+        **📍 Location**  
+        Pune, Maharashtra, India
+        
+        **📧 Email**  
+        mahajanvedant683@gmail.com
+        
+        **📞 Phone**  
+        +91 9011985318
+        
+        **🔗 LinkedIn**  
+        [linkedin.com/in/vedant-mahajan-b18235354](https://www.linkedin.com/in/vedant-mahajan-b18235354) 
+ 
+        **💼 Status**  
+        *Available for Web Development, QA & AI Engineering roles*
+        """)
 
 
 # --- Office Top Navigation Bar with Hamburger Popover ---
